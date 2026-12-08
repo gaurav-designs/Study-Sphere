@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<meta name="description" content="Study Sphere — your focused space for learning.">
+<title>Study Sphere — Learn Without Limits</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#080b18;--panel:#11172a;--panel2:#151e35;--text:#f5f7ff;--muted:#9aa6c2;--cyan:#55e6dc;--blue:#7a8cff;--line:#ffffff16;--gold:#f5ca78}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 12% 5%,#233b70 0,transparent 34%),radial-gradient(ellipse at 88% 35%,#183d4a 0,transparent 30%),linear-gradient(145deg,#090d1d,#080b18 58%,#0b1422)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.17;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+button,a{font:inherit}
+button{color:inherit}
+a{color:inherit}
+.topbar{height:78px;max-width:1180px;margin:auto;padding:0 26px;display:flex;align-items:center;justify-content:flex-start;gap:14px;position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-symbol{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),#7588ff);color:#08121c;font-family:'Space Grotesk';font-size:21px;font-weight:800;box-shadow:0 8px 28px #55e6dc38}
+.brand-name{font:700 19px 'Space Grotesk';letter-spacing:-.5px}
+.brand-name span{color:var(--cyan)}
+.top-pill{border:1px solid #ffffff20;border-radius:30px;padding:9px 14px;color:#c7d3e9;background:#ffffff08;font-size:12px;letter-spacing:.3px}
+main{max-width:1120px;margin:auto;padding:45px 26px 90px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:35px;padding:46px 0 70px}
+.kicker{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid #55e6dc40;border-radius:30px;background:#55e6dc0d;color:#9cf8ee;font-size:11px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 1.8s infinite}
+h1{font:700 clamp(43px,6.6vw,76px)/1.02 'Space Grotesk';letter-spacing:-3.8px;margin:23px 0 18px}
+h1 .shine{background:linear-gradient(95deg,#fff 0%,#9bf5ec 45%,#9aa9ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy{max-width:540px;color:#aeb9d0;font-size:16px;line-height:1.8;margin:0}
+.hero-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:29px}
+.primary-btn{display:inline-flex;align-items:center;gap:12px;padding:14px 20px;border:0;border-radius:13px;background:linear-gradient(105deg,#5be5d8,#8fa1ff);color:#07121c;text-decoration:none;font-weight:800;box-shadow:0 10px 30px #55e6dc25;cursor:pointer;transition:.25s}
+.primary-btn:hover{transform:translateY(-3px);box-shadow:0 14px 36px #55e6dc45}
+.primary-btn span{font-size:19px}
+.secondary-note{font-size:12px;color:#8390ad}
+.hero-art{height:350px;position:relative;display:grid;place-items:center}
+.orbit{position:absolute;width:285px;height:285px;border:1px solid #7b9bff32;border-radius:50%;animation:orbit 22s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan)}
+.orbit:before{top:30px;left:42px}.orbit:after{bottom:42px;right:24px;background:#a4aaff;box-shadow:0 0 18px #a4aaff}
+.orbit.two{width:220px;height:220px;border-style:dashed;border-color:#ffffff20;animation-direction:reverse;animation-duration:30s}
+.orbit.two:before{width:7px;height:7px;top:50%;left:-4px}
+.glow-core{width:170px;height:170px;border-radius:42px;transform:rotate(-9deg);display:grid;place-items:center;background:linear-gradient(145deg,#1c3552,#111a31);border:1px solid #75e9e044;box-shadow:0 0 0 14px #55e6dc08,0 0 80px #55e6dc25,inset 0 1px #ffffff22;animation:levitate 5s ease-in-out infinite}
+.core-inner{width:105px;height:105px;border-radius:30px;transform:rotate(9deg);display:grid;place-items:center;background:linear-gradient(140deg,#5ce5d9,#7f8eff);color:#07131c;font:800 36px 'Space Grotesk';box-shadow:0 12px 35px #0005}
+.float-chip{position:absolute;padding:11px 14px;border:1px solid #ffffff1c;border-radius:13px;background:#111a2dcc;backdrop-filter:blur(12px);font-size:12px;font-weight:700;color:#dce7fa;box-shadow:0 12px 35px #0003;animation:levitate 4s ease-in-out infinite}
+.float-chip.left{left:0;top:72px}.float-chip.right{right:0;bottom:65px;animation-delay:-2s}
+.float-chip b{color:var(--cyan);margin-right:5px}
+.section{padding:30px 0}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:22px}
+.section-heading h2{font:700 clamp(25px,4vw,34px) 'Space Grotesk';letter-spacing:-1px;margin:0 0 7px}
+.section-heading p{margin:0;color:var(--muted);font-size:13px}
+.section-tag{font-size:11px;color:#a4f3e9;border:1px solid #55e6dc38;background:#55e6dc0c;border-radius:30px;padding:8px 12px;white-space:nowrap}
+.platform-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.platform-card{position:relative;overflow:hidden;border:1px solid #8ca5ff30;border-radius:26px;padding:30px;background:linear-gradient(120deg,#182743eF,#121a2df2 55%,#132d38f2);box-shadow:0 25px 70px #0003;display:grid;grid-template-columns:100px 1fr auto;align-items:center;gap:25px;transition:.35s;isolation:isolate}
+.platform-card:not(.pw-card){grid-template-columns:76px 1fr;gap:17px;padding:23px;background:linear-gradient(135deg,#151f37,#10182a)}
+.platform-card:not(.pw-card) .pw-logo{width:68px;height:68px;border-radius:20px;font-size:22px;letter-spacing:-2px}
+.platform-card:not(.pw-card) .platform-info h3{font-size:20px}
+.platform-card:not(.pw-card) .platform-info p{font-size:12px;margin:8px 0 12px}
+.platform-card:not(.pw-card) .access-btn{grid-column:1/-1;width:100%;padding:12px}
+.platform-card:before{content:"";position:absolute;width:360px;height:360px;right:-100px;top:-230px;border-radius:50%;background:#55e6dc15;filter:blur(4px);z-index:-1}
+.platform-card:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,#ffffff09 50%,transparent 75%);transform:translateX(-120%);transition:transform .8s;z-index:-1}
+.platform-card:hover{transform:translateY(-5px);border-color:#67e8df77;box-shadow:0 30px 80px #0005,0 0 35px #55e6dc12}
+.platform-card:hover:after{transform:translateX(120%)}
+.pw-logo{width:92px;height:92px;border-radius:25px;background:#fff;display:grid;place-items:center;color:#111;font:800 30px Georgia,serif;letter-spacing:-4px;padding-right:4px;box-shadow:0 12px 35px #0004;position:relative}
+.pw-logo:after{content:"";position:absolute;inset:-5px;border:1px solid #ffffff40;border-radius:29px}
+.platform-info h3{font:700 25px 'Space Grotesk';margin:0 0 5px}
+.platform-info .sub{color:#8eece3;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+.platform-info p{color:#aab7d0;font-size:13px;line-height:1.65;margin:11px 0 14px;max-width:540px}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tags span{font-size:11px;color:#cbd5e9;padding:7px 10px;border:1px solid #ffffff16;border-radius:30px;background:#ffffff08}
+.access-btn{border:0;border-radius:14px;padding:14px 18px;background:linear-gradient(110deg,#5be5d8,#9aa6ff);color:#07131c;font-weight:800;white-space:nowrap;cursor:pointer;transition:.25s;box-shadow:0 10px 25px #55e6dc20}
+.access-btn:hover{transform:translateY(-3px);box-shadow:0 15px 30px #55e6dc40}
+.access-btn span{font-size:18px;margin-left:9px}
+.info-row{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:17px}
+.info-card{border:1px solid var(--line);background:#ffffff07;border-radius:16px;padding:17px 18px}
+.info-card strong{display:block;font:700 14px 'Space Grotesk';margin-bottom:5px}
+.info-card small{font-size:11px;color:#8f9bb5;line-height:1.5}
+footer{max-width:1120px;margin:auto;padding:25px 26px 35px;border-top:1px solid #ffffff12;display:flex;justify-content:space-between;gap:15px;color:#78849e;font-size:11px}
+footer b{color:#b9c8df}
+.overlay{position:fixed;inset:0;z-index:60;background:#030612c9;backdrop-filter:blur(13px);display:flex;align-items:center;justify-content:center;padding:18px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.overlay.open{opacity:1;visibility:visible}
+.server-panel{width:min(510px,100%);max-height:min(88vh,720px);overflow:auto;border:1px solid #8feee044;border-radius:25px;background:linear-gradient(145deg,#182642,#0d1427 75%);padding:25px;box-shadow:0 30px 100px #0009,0 0 50px #55e6dc12;transform:none;transition:none}
+.overlay.open .server-panel{transform:none}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.modal-eyebrow{color:#8deee3;text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:2px}
+.modal-head h2{font:700 25px 'Space Grotesk';margin:5px 0 0}
+.close{width:38px;height:38px;border-radius:12px;border:1px solid #ffffff1b;background:#ffffff0a;color:white;font-size:23px;cursor:pointer;transition:.2s}
+.close:hover{background:#ffffff18;transform:rotate(90deg)}
+.modal-desc{color:#9eabc5;font-size:12px;line-height:1.6;margin:13px 0 19px}
+.server-list{display:grid;gap:10px}
+.server-link{display:flex;align-items:center;justify-content:space-between;gap:15px;text-decoration:none;border:1px solid #ffffff16;border-radius:15px;padding:15px 16px;background:#ffffff08;transition:.22s}
+.server-link:hover{transform:translateX(4px);border-color:#62e7dd80;background:#55e6dc10}
+.server-left{display:flex;align-items:center;gap:13px}
+.server-number{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:#ffffff0c;border:1px solid #ffffff17;color:#9af1e8;font:700 13px 'Space Grotesk'}
+.server-name{font-weight:800;font-size:13px;display:block}
+.server-desc{font-size:11px;color:#8d9ab5;display:block;margin-top:4px}
+.server-arrow{font-size:19px;color:#77e8df;transition:.2s}
+.server-link:hover .server-arrow{transform:translate(3px,-3px)}
+.modal-foot{margin-top:16px;padding-top:14px;border-top:1px solid #ffffff12;color:#7785a2;font-size:10px;line-height:1.6}
+
+.telegram-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:#020510d9;backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:.35s}
+.telegram-overlay.open{opacity:1;visibility:visible}
+.telegram-card{width:min(420px,100%);position:relative;overflow:hidden;text-align:center;padding:34px 27px 27px;border:1px solid #55e6dc55;border-radius:27px;background:radial-gradient(circle at 50% 0,#1d4a57 0,transparent 48%),linear-gradient(145deg,#182642,#0d1427 78%);box-shadow:0 30px 100px #000b,0 0 55px #55e6dc18;transform:translateY(24px) scale(.96);transition:transform .35s}
+.telegram-overlay.open .telegram-card{transform:translateY(0) scale(1)}
+.telegram-icon{width:72px;height:72px;margin:0 auto 18px;border-radius:23px;display:grid;place-items:center;background:linear-gradient(135deg,#5be5d8,#8fa1ff);color:#08131d;font-size:32px;box-shadow:0 12px 35px #55e6dc35}
+.telegram-card h2{font:700 26px 'Space Grotesk';margin:0 0 10px}
+.telegram-card p{color:#aab7d0;font-size:13px;line-height:1.7;margin:0 auto 23px;max-width:310px}
+.telegram-actions{display:grid;gap:10px}
+.telegram-join{display:block;text-decoration:none;padding:14px;border-radius:13px;background:linear-gradient(105deg,#5be5d8,#8fa1ff);color:#07131c;font-weight:800;transition:.2s}
+.telegram-join:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.telegram-later{border:1px solid #ffffff20;background:#ffffff08;color:#c5d0e5;border-radius:13px;padding:12px;font-size:12px;cursor:pointer}
+.telegram-later:hover{background:#ffffff12}
+.telegram-note{font-size:10px!important;color:#74829f!important;margin:17px 0 0!important}
+
+.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#17243a;border:1px solid #55e6dc55;color:#e8fffb;padding:11px 16px;border-radius:12px;font-size:12px;z-index:30;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes pulse{50%{opacity:.35;box-shadow:0 0 3px var(--cyan)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes levitate{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+.menu-toggle{position:relative;z-index:12;flex:none;margin:0;width:42px;height:42px;border:1px solid #55e6dc55;border-radius:15px;background:#111b30eF;color:#a5f5ed;font-size:21px;cursor:pointer;box-shadow:0 10px 35px #0006;backdrop-filter:blur(12px);transition:.25s}
+.menu-toggle:hover{background:#1b3046;transform:scale(1.05)}
+.sidebar-backdrop{position:fixed;inset:0;z-index:39;background:#020611b8;backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:.28s}
+.sidebar{position:fixed;z-index:40;left:0;top:0;height:100dvh;width:min(310px,86vw);padding:25px 20px;background:linear-gradient(160deg,#172641,#0b1121 80%);border-right:1px solid #6ce8df30;box-shadow:20px 0 70px #0008;transform:translateX(-105%);transition:transform .3s ease;display:flex;flex-direction:column}
+body.sidebar-open .sidebar{transform:translateX(0)}
+body.sidebar-open .sidebar-backdrop{opacity:1;visibility:visible}
+.sidebar-brand{display:flex;align-items:center;gap:11px;padding-bottom:26px;border-bottom:1px solid #ffffff16}
+.sidebar-brand .brand-symbol{flex:none}
+.sidebar-brand strong{font:700 17px 'Space Grotesk';display:block}
+.sidebar-brand strong span{color:var(--cyan)}
+.sidebar-brand small{display:block;color:#8290ad;font-size:10px;margin-top:4px}
+.sidebar-close{margin-left:auto;width:34px;height:34px;border:1px solid #ffffff20;border-radius:10px;background:#ffffff09;color:#fff;font-size:22px;cursor:pointer}
+.sidebar-label{font-size:9px;font-weight:800;letter-spacing:1.8px;color:#71809e;margin:25px 0 10px 8px}
+.sidebar-nav{display:grid;gap:7px}
+.sidebar-nav a{display:flex;align-items:center;gap:13px;padding:12px 13px;border-radius:12px;text-decoration:none;color:#cbd6eb;font-size:13px;transition:.2s}
+.sidebar-nav a span{width:22px;color:var(--cyan);font-size:18px;text-align:center}
+.sidebar-nav a:hover{background:#55e6dc12;color:#fff;transform:translateX(3px)}
+.owner-link{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid #55e6dc35;border-radius:14px;background:#55e6dc0b;text-decoration:none;color:#fff}
+.owner-avatar{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#5be5d8,#8fa1ff);color:#08131d;font-weight:900}
+.owner-link strong,.owner-link small{display:block}
+.owner-link strong{font-size:12px}
+.owner-link small{font-size:10px;color:#91a0bd;margin-top:3px}
+.owner-arrow{margin-left:auto;color:var(--cyan)}
+.sidebar-telegram{margin-top:10px;padding:12px;border-radius:12px;background:#1c3650;color:#a9f6ef;text-align:center;text-decoration:none;font-size:12px;font-weight:700}
+.sidebar-bottom{margin-top:auto;padding-top:20px;border-top:1px solid #ffffff14;color:#71809e;font-size:10px;line-height:1.8}
+.sidebar-bottom b{color:#a9f3e9;letter-spacing:.8px}
+.promise-section{margin:55px 0 5px;padding:35px;border:1px solid #55e6dc35;border-radius:25px;background:radial-gradient(circle at 100% 0,#234d5733,transparent 48%),linear-gradient(135deg,#14243a,#10182a)}
+.promise-kicker{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#8deee3;font-weight:800}
+.promise-section h2{font:700 clamp(25px,4vw,34px) 'Space Grotesk';margin:12px 0}
+.promise-section>p{max-width:720px;color:#aab7d0;font-size:13px;line-height:1.8;margin:0}
+.promise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.promise-item{padding:16px;border:1px solid #ffffff16;border-radius:15px;background:#ffffff08}
+.promise-item b{display:block;font:700 13px 'Space Grotesk';margin-bottom:6px;color:#eafefa}
+.promise-item small{color:#8998b4;font-size:11px;line-height:1.6}
+.footer-extra{max-width:1120px;margin:0 auto;padding:0 26px 25px;color:#77849f;font-size:10px;line-height:1.7;text-align:center}
+footer{flex-wrap:wrap}
+@media(max-width:760px){.menu-toggle{width:40px;height:40px}.menu-toggle:hover{transform:scale(1.05)}.promise-section{padding:24px 20px}.promise-grid{grid-template-columns:1fr}.footer-extra{padding:0 18px 22px}}
+
+@media(max-width:760px){.platform-grid{grid-template-columns:1fr}main{padding:24px 18px 65px}.hero{grid-template-columns:1fr;padding:45px 0 48px;gap:15px}.hero-art{height:275px;grid-row:1}.orbit{width:225px;height:225px}.orbit.two{width:175px;height:175px}.glow-core{width:135px;height:135px;border-radius:35px}.core-inner{width:86px;height:86px;border-radius:25px;font-size:30px}.float-chip.left{left:5%;top:45px}.float-chip.right{right:3%;bottom:38px}.hero-copy{font-size:14px}.platform-card{grid-template-columns:75px 1fr;gap:18px;padding:23px}.pw-logo{width:72px;height:72px;border-radius:20px;font-size:25px}.pw-logo:after{border-radius:24px}.platform-info h3{font-size:21px}.access-btn{grid-column:1/-1;width:100%}.info-row{grid-template-columns:1fr}.section-heading{align-items:start;flex-direction:column}.section-tag{align-self:flex-start}}
+@media(max-width:420px){.topbar{height:68px;padding:0 16px}.brand-symbol{width:37px;height:37px}.brand-name{font-size:17px}.top-pill{font-size:10px;padding:8px 10px}h1{letter-spacing:-2.5px}.hero-art{height:245px}.float-chip{font-size:10px;padding:9px 10px}.platform-card{padding:19px;border-radius:21px}.platform-info p{font-size:12px}.tags span{font-size:10px}.server-panel{padding:20px;border-radius:21px}.modal-head h2{font-size:22px}footer{padding:20px 18px;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeSidebar()"></div>
+<aside class="sidebar" id="sidebar" aria-label="Main navigation">
+  <div class="sidebar-brand">
+    <span class="brand-symbol">S</span>
+    <div><strong>study<span>sphere</span></strong><small>Your learning space</small></div>
+    <button class="sidebar-close" onclick="closeSidebar()" aria-label="Close menu">×</button>
+  </div>
+  <div class="sidebar-label">NAVIGATION</div>
+  <nav class="sidebar-nav">
+    <a href="#home" onclick="closeSidebar()"><span>⌂</span> Home</a>
+    <a href="#platforms" onclick="closeSidebar()"><span>▦</span> Explore platforms</a>
+    <a href="#about" onclick="closeSidebar()"><span>✦</span> About Study Sphere</a>
+    <a href="#promise" onclick="closeSidebar()"><span>♡</span> Our promise</a>
+  </nav>
+  <div class="sidebar-label">CONNECT</div>
+  <a class="owner-link" href="https://t.me/Studykaro_owner" target="_blank" rel="noopener noreferrer">
+    <span class="owner-avatar">✦</span>
+    <span><strong>Owner</strong><small>@Studykaro_owner</small></span>
+    <span class="owner-arrow">↗</span>
+  </a>
+  <a class="sidebar-telegram" href="https://t.me/studykaroproo" target="_blank" rel="noopener noreferrer">➤ &nbsp; Join our Telegram</a>
+  <div class="sidebar-bottom">Made for learners, with purpose.<br><b>Learn • Grow • Succeed</b></div>
+</aside>
+
+<header class="topbar">
+  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" onclick="toggleSidebar()">☰</button>
+  <a class="brand" href="#home" aria-label="Study Sphere home">
+    <span class="brand-symbol">S</span>
+    <span class="brand-name">study<span>sphere</span></span>
+  </a>
+  <div class="top-pill">✦ &nbsp; YOUR LEARNING SPACE</div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="hero-content reveal">
+      <div class="kicker"><i></i> A smarter way to study</div>
+      <h1>Make every<br>study session <span class="shine">count.</span></h1>
+      <p class="hero-copy">Your learning journey, made simpler. Open your study platform, choose a server and get straight to learning — all from one clean space.</p>
+      <div class="hero-actions">
+        <a class="primary-btn" href="#platforms">Explore platforms <span>↗</span></a>
+        <span class="secondary-note">One hub. Your learning flow.</span>
+      </div>
+    </div>
+    <div class="hero-art reveal" aria-hidden="true">
+      <div class="orbit"></div><div class="orbit two"></div>
+      <div class="glow-core"><div class="core-inner">SS</div></div>
+      <div class="float-chip left"><b>✦</b> Focus mode</div>
+      <div class="float-chip right"><b>↗</b> Keep learning</div>
+    </div>
+  </section>
+
+  <section class="section" id="platforms">
+    <div class="section-heading reveal">
+      <div><h2>Explore study platforms</h2><p>Your learning destinations, gathered in one place.</p></div>
+      <span class="section-tag">01 &nbsp; PLATFORM</span>
+    </div>
+
+    <div class="platform-grid">
+      <article class="platform-card pw-card reveal">
+        <div class="pw-logo" aria-label="Physics Wallah">PW</div>
+        <div class="platform-info">
+          <div class="sub">Learning platform</div>
+          <h3>Physics Wallah</h3>
+          <p>Choose from the available PW servers and continue to your classes and study resources.</p>
+          <div class="tags"><span>📚 Classes</span><span>🎯 Preparation</span><span>✍️ Learning</span></div>
+        </div>
+        <button class="access-btn" onclick="openServers()">Open platform <span>↗</span></button>
+      </article>
+
+      <article class="platform-card reveal">
+        <div class="pw-logo" style="background:linear-gradient(135deg,#fff0e8,#ffb88f);color:#71351e" aria-label="Next Toppers">NT</div>
+        <div class="platform-info">
+          <div class="sub">Learning platform</div>
+          <h3>Next Toppers</h3>
+          <p>Quick access to your Next Toppers learning space. The destination link can be added later.</p>
+          <div class="tags"><span>📖 Learning</span><span>🎯 Preparation</span></div>
+        </div>
+        <button class="access-btn" onclick="showComingSoon('Next Toppers')">Add link later <span>＋</span></button>
+      </article>
+
+      <article class="platform-card reveal">
+        <div class="pw-logo" style="background:linear-gradient(135deg,#e4fff4,#8be0bd);color:#124a38" aria-label="VidyaGram">VG</div>
+        <div class="platform-info">
+          <div class="sub">Learning platform</div>
+          <h3>VidyaGram</h3>
+          <p>Your VidyaGram destination will be connected here whenever you add its link.</p>
+          <div class="tags"><span>📚 Study</span><span>✦ Resources</span></div>
+        </div>
+        <button class="access-btn" onclick="showComingSoon('VidyaGram')">Add link later <span>＋</span></button>
+      </article>
+
+      <article class="platform-card reveal">
+        <div class="pw-logo" style="background:linear-gradient(135deg,#e9eaff,#aeb6ff);color:#252d70" aria-label="Platform 04">04</div>
+        <div class="platform-info">
+          <div class="sub">More learning</div>
+          <h3>Platform 04</h3>
+          <p>A space reserved for another study platform. Add its link whenever you're ready.</p>
+          <div class="tags"><span>✦ Coming soon</span></div>
+        </div>
+        <button class="access-btn" onclick="showComingSoon('Platform 04')">Add link later <span>＋</span></button>
+      </article>
+
+      <article class="platform-card reveal">
+        <div class="pw-logo" style="background:linear-gradient(135deg,#fff6d9,#f2d078);color:#62470c" aria-label="Platform 05">05</div>
+        <div class="platform-info">
+          <div class="sub">More learning</div>
+          <h3>Platform 05</h3>
+          <p>A space reserved for another study platform. Add its link whenever you're ready.</p>
+          <div class="tags"><span>✦ Coming soon</span></div>
+        </div>
+        <button class="access-btn" onclick="showComingSoon('Platform 05')">Add link later <span>＋</span></button>
+      </article>
+
+      <article class="platform-card reveal">
+        <div class="pw-logo" style="background:linear-gradient(135deg,#e1f5ff,#8acdf0);color:#123e5a" aria-label="Platform 06">06</div>
+        <div class="platform-info">
+          <div class="sub">More learning</div>
+          <h3>Platform 06</h3>
+          <p>One more slot for a platform you may want to add in the future.</p>
+          <div class="tags"><span>✦ Coming soon</span></div>
+        </div>
+        <button class="access-btn" onclick="showComingSoon('Platform 06')">Add link later <span>＋</span></button>
+      </article>
+    </div>
+
+    <div class="info-row">
+      <div class="info-card reveal"><strong>✦ &nbsp; Simple access</strong><small>All available PW server options in one place.</small></div>
+      <div class="info-card reveal"><strong>⚡ &nbsp; Quick navigation</strong><small>Choose a server and open it directly.</small></div>
+      <div class="info-card reveal"><strong>◈ &nbsp; Made for focus</strong><small>A clean, distraction-light study hub.</small></div>
+    </div>
+  </section>
+
+  <section class="promise-section reveal" id="about">
+    <div class="promise-kicker">A little promise from us</div>
+    <h2 id="promise">Education should be accessible to everyone.</h2>
+    <p>Study Sphere is built with one simple thought: learning resources should be easier to discover and access. We want to make your study journey smoother, simpler and more focused.</p>
+    <div class="promise-grid">
+      <div class="promise-item"><b>✦ 100% Free</b><small>Our website is free to use. No subscription fee for accessing this hub.</small></div>
+      <div class="promise-item"><b>♡ No Ads</b><small>A clean, distraction-free experience. No advertisements on this website.</small></div>
+      <div class="promise-item"><b>◈ Free Education</b><small>A small initiative by the owner, made to support learners and share access to learning resources.</small></div>
+    </div>
+  </section>
+</main>
+
+<footer><span>© 2026 <b>Study Sphere</b>. Keep learning, keep growing.</span><span>FREE • AD-FREE • MADE FOR LEARNERS</span></footer>
+<div class="footer-extra">Study Sphere is an independent learning-navigation initiative. Platform names and destinations belong to their respective owners. Keep learning, keep growing — one day at a time.</div>
+
+
+<div class="telegram-overlay" id="telegramOverlay" role="dialog" aria-modal="true" aria-labelledby="telegramTitle">
+  <div class="telegram-card">
+    <div class="telegram-icon">➤</div>
+    <h2 id="telegramTitle">Join Study Sphere</h2>
+    <p>Get the latest study updates, announcements and platform information on our Telegram channel.</p>
+    <div class="telegram-actions">
+      <a class="telegram-join" href="https://t.me/studykaroproo" target="_blank" rel="noopener noreferrer">Join Telegram Channel ↗</a>
+      <button class="telegram-later" onclick="closeTelegram()">Maybe later</button>
+    </div>
+    <p class="telegram-note">Stay connected. Keep learning.</p>
+  </div>
+</div>
+
+<div class="overlay" id="serverOverlay" role="dialog" aria-modal="true" aria-labelledby="serverTitle" onclick="outsideClose(event)">
+  <div class="server-panel" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <div><div class="modal-eyebrow">Physics Wallah</div><h2 id="serverTitle">Choose your server</h2></div>
+      <button class="close" onclick="closeServers()" aria-label="Close">×</button>
+    </div>
+    <p class="modal-desc">Select any available server to continue. If one option doesn't load, come back and try another.</p>
+    <div class="server-list">
+      <a class="server-link" href="https://stream.aryavidya.cc/" onclick="event.preventDefault(); window.location.assign(this.href);"><span class="server-left"><span class="server-number">01</span><span><span class="server-name">Server 1</span><span class="server-desc">Standard access</span></span></span><span class="server-arrow">↗</span></a>
+      <a class="server-link" href="https://nexuslearnings.ai.studio/pw/study" onclick="event.preventDefault(); window.location.assign(this.href);"><span class="server-left"><span class="server-number">02</span><span><span class="server-name">Server 2</span><span class="server-desc">Alternative access</span></span></span><span class="server-arrow">↗</span></a>
+      <a class="server-link" href="https://vidcloud.eu.org/" onclick="event.preventDefault(); window.location.assign(this.href);"><span class="server-left"><span class="server-number">03</span><span><span class="server-name">Server 3</span><span class="server-desc">Alternative access</span></span></span><span class="server-arrow">↗</span></a>
+      <a class="server-link" href="https://pw.delta-verse.xyz/study" onclick="event.preventDefault(); window.location.assign(this.href);"><span class="server-left"><span class="server-number">04</span><span><span class="server-name">Server 4</span><span class="server-desc">Alternative access</span></span></span><span class="server-arrow">↗</span></a>
+      <a class="server-link" href="https://s4-cdn.samfygros.com/" onclick="event.preventDefault(); window.location.assign(this.href);"><span class="server-left"><span class="server-number">05</span><span><span class="server-name">Server 5</span><span class="server-desc">Alternative access</span></span></span><span class="server-arrow">↗</span></a>
+    </div>
+    <div class="modal-foot">Server availability may change. Study Sphere only provides quick navigation to the listed destinations.</div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status">Choose a server to continue</div>
+
+<script>
+const overlay=document.getElementById('serverOverlay');
+const telegramOverlay=document.getElementById('telegramOverlay');
+function closeTelegram(){telegramOverlay.classList.remove('open');}
+function showComingSoon(name){
+  const toast=document.getElementById('toast');
+  toast.textContent=name+' link can be added later.';
+  toast.classList.add('show');
+  window.setTimeout(()=>toast.classList.remove('show'),2400);
+}
+function openServers(){overlay.classList.add('open');document.body.style.overflow='hidden';}
+function closeServers(){overlay.classList.remove('open');document.body.style.overflow='';}
+function outsideClose(e){if(e.target===overlay)closeServers();}
+function toggleSidebar(){
+  document.body.classList.toggle('sidebar-open');
+  document.getElementById('menuToggle').setAttribute('aria-expanded',document.body.classList.contains('sidebar-open'));
+}
+function closeSidebar(){
+  document.body.classList.remove('sidebar-open');
+  document.getElementById('menuToggle').setAttribute('aria-expanded','false');
+}
+window.addEventListener('load',()=>window.setTimeout(()=>telegramOverlay.classList.add('open'),500));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeServers();closeSidebar();closeTelegram();}});
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
